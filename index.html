@@ -3,147 +3,146 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Disparo Ativo Unimed</title>
+    <title>Unihealth - Disparo Ativo</title>
     <style>
-        /* Variáveis de Cores Corporativas Unimed */
+        /* Variáveis de Cores Corporativas Unihealth */
         :root {
-            --unimed-green: #00995D;
-            --unimed-dark-green: #007a4a;
-            --unimed-gray: #f4f4f4;
-            --text-dark: #333333;
-            --text-muted: #666666;
-            --border-color: #d1d1d1;
+            --primary-blue: #003366; /* Azul Unihealth */
+            --accent-blue: #00AEEF;  /* Ciano de destaque */
+            --light-bg: #f8fafc;
+            --text-dark: #2d3748;
+            --text-muted: #718096;
+            --border-color: #e2e8f0;
+            --success-green: #28a745;
         }
 
-        /* Fundo de tela estilo Login Hilum */
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             margin: 0;
             padding: 0;
             height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            /* Fundo com imagem médica e sobreposição verde da Unimed */
-            background-color: var(--unimed-green);
+            /* Fundo com imagem médica e sobreposição azul Unihealth */
+            background-color: var(--primary-blue);
             background-image: 
-                linear-gradient(rgba(0, 153, 93, 0.85), rgba(0, 122, 74, 0.9)),
-                url('https://blipmediastore.blob.core.windows.net/public-medias/Media_b3690990-9ae7-4fdd-8ff4-4c7fdf671058')
-                /*url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2000&auto=format&fit=crop')*/;
+                linear-gradient(rgba(0, 51, 102, 0.85), rgba(0, 30, 60, 0.9)),
+                url('https://blipmediastore.blob.core.windows.net/public-medias/Media_b3690990-9ae7-4fdd-8ff4-4c7fdf671058');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
             box-sizing: border-box;
         }
 
-        /* Caixa Central (Layout do Login) */
+        /* Caixa Central */
         .login-box {
             background-color: #ffffff;
             width: 100%;
-            max-width: 420px;
-            padding: 40px 35px;
-            border-radius: 8px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            max-width: 440px;
+            padding: 45px 40px;
+            border-radius: 12px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
             box-sizing: border-box;
             position: relative;
         }
 
-        /* Linha verde no topo do card (detalhe corporativo) */
+        /* Detalhe Superior Unihealth */
         .login-box::before {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
-            height: 5px;
-            background-color: var(--unimed-green);
-            border-top-left-radius: 8px;
-            border-top-right-radius: 8px;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--accent-blue));
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
         }
 
-        /* Logo Unimed */
+        /* Logo Placeholder (Unihealth) */
         .logo-container {
             text-align: center;
             margin-bottom: 30px;
         }
 
-        .logo-container img {
-            max-width: 160px;
-            height: auto;
-        }
-
+        /* Título do Form */
         .form-title {
             text-align: center;
-            color: var(--text-dark);
-            font-size: 1.3rem;
-            font-weight: 600;
-            margin-bottom: 25px;
+            color: var(--primary-blue);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            letter-spacing: -0.5px;
         }
 
-        /* Estilização dos Campos (Inputs e Selects) */
+        /* Estilização dos Campos */
         .form-group {
-            margin-bottom: 18px;
+            margin-bottom: 20px;
         }
 
         label {
             display: block;
-            margin-bottom: 6px;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+            font-size: 0.8rem;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.8px;
         }
 
         input, select {
             width: 100%;
-            padding: 12px 15px;
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
+            padding: 12px 16px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 8px;
             font-size: 1rem;
             color: var(--text-dark);
-            background-color: #fafafa;
-            transition: all 0.3s ease;
+            background-color: var(--light-bg);
+            transition: all 0.2s ease-in-out;
             box-sizing: border-box;
         }
 
         input:focus, select:focus {
-            border-color: var(--unimed-green);
+            border-color: var(--accent-blue);
             background-color: #ffffff;
             outline: none;
-            box-shadow: 0 0 0 3px rgba(0, 153, 93, 0.15);
+            box-shadow: 0 0 0 4px rgba(0, 174, 239, 0.1);
         }
 
         /* Área de campos dinâmicos */
         #camposDinamicos {
             display: none;
-            background-color: #f8fcf9;
+            background-color: #f1f7fd;
             padding: 20px;
-            border-radius: 6px;
-            border: 1px solid #e0eee6;
-            margin-bottom: 20px;
-            border-left: 4px solid var(--unimed-green);
+            border-radius: 8px;
+            border: 1px solid #dbeafe;
+            margin-bottom: 25px;
+            border-left: 5px solid var(--accent-blue);
         }
 
-        /* Botão de Ação */
+        /* Botão Unihealth Style */
         button {
             width: 100%;
-            padding: 14px;
-            background-color: var(--unimed-green);
+            padding: 16px;
+            background-color: var(--primary-blue);
             color: white;
             border: none;
-            border-radius: 6px;
-            font-size: 1.05rem;
-            font-weight: 600;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
             cursor: pointer;
-            transition: background-color 0.3s, transform 0.1s;
+            transition: all 0.3s ease;
             margin-top: 10px;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 6px rgba(0, 51, 102, 0.2);
         }
 
         button:hover {
-            background-color: var(--unimed-dark-green);
+            background-color: #004080;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 12px rgba(0, 51, 102, 0.3);
         }
 
         button:active {
@@ -151,52 +150,63 @@
         }
 
         button:disabled {
-            background-color: #cccccc;
+            background-color: #cbd5e0;
             cursor: not-allowed;
-            color: #666666;
+            color: #718096;
+            box-shadow: none;
         }
 
         /* Status de Retorno */
         #status {
             margin-top: 20px;
             padding: 15px;
-            border-radius: 6px;
+            border-radius: 8px;
             text-align: center;
-            font-weight: 500;
-            font-size: 0.95rem;
+            font-weight: 600;
+            font-size: 0.9rem;
             display: none;
         }
 
-        /* Rodapé de Copyright (Simulando portal) */
+        /* Rodapé */
         .footer-text {
             text-align: center;
-            margin-top: 20px;
+            margin-top: 25px;
             font-size: 0.75rem;
-            color: #999;
+            color: var(--text-muted);
+            line-height: 1.5;
         }
 
+        /* Customização da barra de rolagem para o select */
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23718096'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 16px;
+        }
     </style>
 </head>
 <body>
 
     <div class="login-box">
         <div class="logo-container">
-            <img src="./unimed.png" alt="Logo Unimed">
+            <h2 style="color: var(--primary-blue); margin: 0; font-weight: 800;">UNI<span style="color: var(--accent-blue);">HEALTH</span></h2>
+            <small style="color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px;">Gestão de Saúde</small>
         </div>
         
         <div class="form-title">Disparo de Mensagens</div>
         
         <form id="disparoForm">
             <div class="form-group">
-                <label for="telefone">Telefone (WhatsApp)</label>
+                <label for="telefone">WhatsApp do Paciente</label>
                 <input type="tel" id="telefone" placeholder="Ex: 83 98149-2485" required>
             </div>
             
             <div class="form-group">
                 <label for="tipoMensagem">Modelo de Mensagem</label>
                 <select id="tipoMensagem" required>
-                    <option value="" disabled selected>Selecione uma opção...</option>
-                    <option value="agendamento">Agendamento de Consulta</option>
+                    <option value="" disabled selected>Escolha o serviço...</option>
+                    <option value="agendamento_v1">Agendamento de Consulta</option>
                     <option value="exame_agendamento_v1">Agendamento de Exame</option>
                     <option value="recebimento_medicacao">Recebimento de Medicação</option>
                 </select>
@@ -217,17 +227,19 @@
                 </div>
             </div>
             
-            <button type="submit">Enviar Mensagem</button>
+            <button type="submit">Enviar Notificação</button>
         </form>
 
         <div id="status"></div>
         
         <div class="footer-text">
-            &copy; 2026 Unimed Governador Valadares - Hilum
+            &copy; 2026 Unihealth - By Blip<br>
+            Plataforma Integrada de Comunicação Ativa
         </div>
     </div>
 
     <script>
+        // O JavaScript permanece o mesmo, apenas ajustando o nome da instituição no parâmetro 4 se necessário
         const selectTipo = document.getElementById('tipoMensagem');
         const camposDinamicos = document.getElementById('camposDinamicos');
         const grupoV2 = document.getElementById('grupoV2');
@@ -244,7 +256,7 @@
             inputV2.value = '';
             inputV3.value = '';
 
-            if (this.value === 'agendamento') {
+            if (this.value === 'agendamento_v1') {
                 labelV1.innerText = "Especialidade da Consulta";
                 inputV1.placeholder = "Ex: Cardiologia";
                 grupoV2.style.display = 'block';
@@ -280,19 +292,19 @@
             const botao = document.querySelector('button');
             
             botao.disabled = true;
-            botao.innerText = "ENVIANDO...";
+            botao.innerText = "PROCESSANDO...";
             statusDiv.style.display = 'block';
             statusDiv.style.backgroundColor = '#fff3cd';
             statusDiv.style.color = '#856404';
             statusDiv.style.border = '1px solid #ffeeba';
-            statusDiv.innerHTML = 'Conectando com a API...';
+            statusDiv.innerHTML = 'Conectando aos servidores Unihealth...';
 
             let fone = telefone.replace(/\D/g, ''); 
             if (!fone.startsWith('55')) fone = '55' + fone;
             const recipient = '+' + fone;
 
             const idReq = crypto.randomUUID(); 
-            const nomeCampanha = "[Marcos]_" + template + "_" + Date.now(); 
+            const nomeCampanha = "[Unihealth]_" + template + "_" + Date.now(); 
 
             let resource = {
                 "campaign": { "name": nomeCampanha, "campaignType": "Individual" },
@@ -305,10 +317,10 @@
                 }
             };
 
-            if (template === 'agendamento') {
+            if (template === 'agendamento_v1') {
                 resource.audience.messageParams = {
                     "0": "https://blipmediastore.blob.core.windows.net/public-medias/Media_fcfa14fc-ecf8-48a2-9099-05dcb22a5b59",
-                    "1": v1, "2": v2, "3": v3, "4": "UNIMED GOVERNADOR VALADARES"
+                    "1": v1, "2": v2, "3": v3, "4": "UNIHEALTH GESTÃO"
                 };
                 resource.message.messageParams = ["0", "1", "2", "3", "4"];
             } else if (template === 'exame_agendamento_v1') {
@@ -342,10 +354,10 @@
                 const result = await response.json();
 
                 if (response.ok && result.status === 'success') {
-                    statusDiv.style.backgroundColor = '#e6f5ef';
-                    statusDiv.style.color = '#007a4a';
-                    statusDiv.style.border = '1px solid #c3e6d8';
-                    statusDiv.innerHTML = `<strong>Sucesso!</strong><br>Mensagem enviada para ${recipient}`;
+                    statusDiv.style.backgroundColor = '#d4edda';
+                    statusDiv.style.color = '#155724';
+                    statusDiv.style.border = '1px solid #c3e6cb';
+                    statusDiv.innerHTML = `<strong>Sucesso!</strong><br>Mensagem Unihealth enviada.`;
                     document.getElementById('disparoForm').reset();
                     camposDinamicos.style.display = 'none';
                 } else {
@@ -355,10 +367,10 @@
                 statusDiv.style.backgroundColor = '#f8d7da';
                 statusDiv.style.color = '#721c24';
                 statusDiv.style.border = '1px solid #f5c6cb';
-                statusDiv.innerHTML = `<strong>Erro no envio:</strong><br>${error.message}`;
+                statusDiv.innerHTML = `<strong>Falha no envio:</strong><br>${error.message}`;
             } finally {
                 botao.disabled = false;
-                botao.innerText = "ENVIAR MENSAGEM";
+                botao.innerText = "ENVIAR NOTIFICAÇÃO";
                 
                 setTimeout(() => {
                     statusDiv.style.display = 'none';
